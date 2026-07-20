@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply m-0 bg-[#0B0B0D] font-sans antialiased; }
+  * { @apply border-white/[0.08]; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .glass { @apply border border-white/[0.08] bg-[#16181D]/80 shadow-[0_0_30px_-5px_rgba(0,230,118,0.1)] backdrop-blur-xl; }
+  .section-space { @apply py-20 sm:py-28 lg:py-32; }
+  .eyebrow { @apply mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#00E676]; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-delayed { animation: float 4.5s ease-in-out 0.8s infinite; }

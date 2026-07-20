@@ -1,0 +1,12 @@
+import { Camera, CirclePlay, MessageCircle, Send } from 'lucide-react';
+
+const links = ['About us', 'Our coaches', 'Contact', 'Journal'];
+const programs = ['Strength', 'Fat loss', 'Mobility', 'Live classes'];
+
+function Footer() {
+  return (
+    <footer id="footer" className="border-t border-white/[0.08] bg-[#16181D]/40"><div className="container-page py-14"><div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.7fr_1.2fr]"><div><a href="#top" className="flex items-center gap-2 text-xl font-extrabold tracking-tight">PULSE<span className="h-2.5 w-2.5 rounded-full bg-[#00E676]" /></a><p className="mt-4 max-w-xs text-sm leading-relaxed text-[#A0A0A0]">Intelligent training for a stronger, more capable life.</p><div className="mt-6 flex gap-2">{[[Camera, 'Instagram'], [CirclePlay, 'YouTube'], [MessageCircle, 'LinkedIn']].map(([Icon, label]) => <a key={label} href="#top" aria-label={label} className="grid h-9 w-9 place-items-center rounded-full bg-white/[0.06] text-[#A0A0A0] transition hover:bg-[#00E676] hover:text-black"><Icon size={17} /></a>)}</div></div><div><h3 className="text-sm font-semibold">Quick links</h3><ul className="mt-4 space-y-3">{links.map((link) => <li key={link}><a className="text-sm text-[#A0A0A0] hover:text-[#00E676]" href="#about">{link}</a></li>)}</ul></div><div><h3 className="text-sm font-semibold">Programs</h3><ul className="mt-4 space-y-3">{programs.map((program) => <li key={program}><a className="text-sm text-[#A0A0A0] hover:text-[#00E676]" href="#programs">{program}</a></li>)}</ul></div><div><h3 className="text-sm font-semibold">The weekly pulse</h3><p className="mt-3 text-sm leading-relaxed text-[#A0A0A0]">Training insight and momentum, delivered every Sunday.</p><form className="mt-4 flex rounded-full border border-white/[0.12] bg-[#0B0B0D] p-1" onSubmit={(event) => event.preventDefault()}><input className="min-w-0 flex-1 bg-transparent px-3 text-sm text-white outline-none placeholder:text-[#A0A0A0]" placeholder="Your email" type="email" aria-label="Email address" required /><button className="grid h-9 w-9 place-items-center rounded-full bg-[#00E676] text-black" aria-label="Subscribe"><Send size={16} /></button></form></div></div><div className="mt-12 flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs text-[#A0A0A0] sm:flex-row sm:items-center sm:justify-between"><p>© 2026 Pulse Performance. All rights reserved.</p><div className="flex gap-5"><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Cookies</a></div></div></div></footer>
+  );
+}
+
+export default Footer;
